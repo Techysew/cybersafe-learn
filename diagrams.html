@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSafe Learn - Diagrams</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+     <nav class="navbar">
+    <div class="logo">CyberSafe Learn</div>
+  <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="prevention.html">Prevention</a></li>
+        <li><a href="safe-examples.html">Examples</a></li>
+        <li><a href="diagrams.html">Diagrams</a></li>
+        <li> <a href="phishing.html">Phishing Awareness</a> </li>
+        <li><a href="owasp.html">OWASP Top 10</a> </li>
+        <li> <a href="checklist.html">Secure Coding Checklist</a></li>
+    </ul>
+    <button id="theme-toggle">🌙</button>
+</nav>
+
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>Attack Flow Diagrams</h1>
+        <p>Visual representation of how vulnerabilities work and how to prevent them.</p>
+    </header>
+
+    <!-- Diagram Sections -->
+<section class="diagram-section">
+    <h2>1. SQL Injection Flow</h2>
+    <img src="images/sql-injection-flow.png" alt="SQL Injection Flow Diagram" class="diagram-img">
+    <p>This diagram shows how user input can manipulate a database query. Red = vulnerable path, Green = prevention measures.</p>
+</section>
+
+<section class="diagram-section">
+    <h2>2. Cross-Site Scripting (XSS) Flow</h2>
+    <img src="images/xss-flow.png" alt="XSS Flow Diagram" class="diagram-img">
+    <p>Shows how malicious scripts can affect users. Red = vulnerable path, Green = prevention measures.</p>
+</section>
+
+<section class="diagram-section">
+    <h2>3. Cross-Site Request Forgery (CSRF) Flow</h2>
+    <img src="images/csrf-flow.png" alt="CSRF Flow Diagram" class="diagram-img">
+    <p>Illustrates CSRF attacks. Red = vulnerable path, Green = prevention measures.</p>
+</section>
+
+
+<script src="js/script.js"></script>
+</body>
+</html>
+

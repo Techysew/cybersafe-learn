@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSafe Learn - Prevention</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+    <div class="logo">CyberSafe Learn</div>
+     <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="prevention.html">Prevention</a></li>
+        <li><a href="safe-examples.html">Examples</a></li>
+        <li><a href="diagrams.html">Diagrams</a></li>
+        <li> <a href="phishing.html">Phishing Awareness</a> </li>
+        <li><a href="owasp.html">OWASP Top 10</a> </li>
+        <li> <a href="checklist.html">Secure Coding Checklist</a></li>
+    </ul>
+    <button id="theme-toggle">🌙</button>
+</nav>
+
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>How to Prevent Common Web Vulnerabilities</h1>
+        <p>Follow these best practices to write secure web applications.</p>
+    </header>
+
+    <!-- Prevention List -->
+    <section class="prevention-section">
+        <ul>
+            <li><strong>Input Validation:</strong> Always validate and sanitize user inputs.</li>
+            <li><strong>Prepared Statements & Parameterized Queries:</strong> Use to prevent SQL Injection.</li>
+            <li><strong>Output Encoding:</strong> Escape outputs to prevent XSS attacks.</li>
+            <li><strong>CSRF Tokens:</strong> Use tokens to prevent Cross-Site Request Forgery.</li>
+            <li><strong>Strong Passwords:</strong> Enforce complex passwords and hashing (e.g., bcrypt).</li>
+            <li><strong>HTTPS:</strong> Ensure secure communication.</li>
+            <li><strong>Authentication & Authorization:</strong> Proper session management and access control.</li>
+        </ul>
+    </section>
+    <script src="js/script.js"></script>
+</body>
+</html>

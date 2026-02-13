@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberSafe Learn - Vulnerabilities</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+   <nav class="navbar">
+    <div class="logo">CyberSafe Learn</div>
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="prevention.html">Prevention</a></li>
+        <li><a href="safe-examples.html">Examples</a></li>
+        <li><a href="diagrams.html">Diagrams</a></li>
+        <li> <a href="phishing.html">Phishing Awareness</a> </li>
+        <li><a href="owasp.html">OWASP Top 10</a> </li>
+        <li> <a href="checklist.html">Secure Coding Checklist</a></li>
+    </ul>
+    <button id="theme-toggle">🌙</button>
+</nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>Common Web Vulnerabilities</h1>
+        <p>Learn about common vulnerabilities, how they work, and safe ways to prevent them.</p>
+    </header>
+
+    <!-- Vulnerability Sections -->
+    <section class="vuln-section">
+        <h2>1. SQL Injection (SQLi)</h2>
+        <p>SQL Injection occurs when an attacker manipulates input fields to execute malicious database queries.</p>
+        <p><strong>Example (safe):</strong> Trying to login with <code>username = ' OR '1'='1'</code> in a demo environment.</p>
+        <p><strong>Prevention:</strong> Use prepared statements, parameterized queries, and input validation.</p>
+    </section>
+
+    <section class="vuln-section">
+        <h2>2. Cross-Site Scripting (XSS)</h2>
+        <p>XSS happens when an attacker injects malicious scripts into webpages viewed by other users.</p>
+        <p><strong>Example (safe):</strong> Demo form that shows alert messages from user input in a controlled environment.</p>
+        <p><strong>Prevention:</strong> Escape outputs, sanitize inputs, use Content Security Policy (CSP).</p>
+    </section>
+
+    <section class="vuln-section">
+        <h2>3. Cross-Site Request Forgery (CSRF)</h2>
+        <p>CSRF tricks users into performing unwanted actions while logged in on a website.</p>
+        <p><strong>Example (safe):</strong> Demo form that simulates changing settings with token validation.</p>
+        <p><strong>Prevention:</strong> Use CSRF tokens, check Referer headers, require user confirmation.</p>
+    </section>
+
+<script src="js/script.js"></script>
+</body>
+</html>

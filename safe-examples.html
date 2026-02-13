@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberSafe Learn - Safe Examples</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* small extra styling for demos */
+.example-section input {
+  padding: 10px;
+  margin: 10px 0;
+  width: 250px;
+}
+
+.example-section button {
+  padding: 10px 20px;
+  margin-left: 10px;
+}
+
+.strength-bar {
+  width: 250px;
+  height: 8px;
+  border-radius: 5px;
+  background: #ddd;
+  margin-top: 8px;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+<div class="logo">CyberSafe Learn</div>
+ <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vulnerabilities.html">Vulnerabilities</a></li>
+        <li><a href="prevention.html">Prevention</a></li>
+        <li><a href="safe-examples.html">Examples</a></li>
+        <li><a href="diagrams.html">Diagrams</a></li>
+        <li> <a href="phishing.html">Phishing Awareness</a> </li>
+        <li><a href="owasp.html">OWASP Top 10</a> </li>
+        <li> <a href="checklist.html">Secure Coding Checklist</a></li>
+    </ul>
+<button id="theme-toggle">🌙</button>
+</nav>
+
+<header class="page-header">
+<h1>Interactive Safe Security Examples</h1>
+<p>Practice security concepts safely. No real attacks — education only.</p>
+</header>
+
+<!-- PASSWORD STRENGTH -->
+<section class="example-section">
+<h2>Password Strength Checker (Live)</h2>
+
+<input type="password" id="passwordInput" placeholder="Enter password">
+<div class="strength-bar">
+<div id="strengthFill" class="strength-fill"></div>
+</div>
+
+<p id="passwordResult"></p>
+</section>
+
+<!-- USERNAME VALIDATION -->
+<section class="example-section">
+<h2>Username Validation + Availability</h2>
+
+<input type="text" id="usernameInput" placeholder="Enter username">
+<p id="usernameResult"></p>
+</section>
+
+<!-- SAFE SQL INJECTION DEMO -->
+<section class="example-section">
+<h2>Safe SQL Injection Demo (Educational)</h2>
+
+<input type="text" id="loginUser" placeholder="Username">
+<input type="password" id="loginPass" placeholder="Password">
+<button onclick="simulateLogin()">Login</button>
+
+<p id="loginResult"></p>
+
+<p><strong>Try full attack patterns like:</strong> <code>' OR '1'='1</code> (safe demo only)</p>
+</section>
+
+
+<script src="js/script.js"></script>
+<!-- SECURE VS INSECURE LOGIN DEMO -->
+<section class="example-section">
+<h2>Secure vs Insecure Login Demo</h2>
+<p>Compare weak vs secure authentication.</p>
+
+<input type="text" id="loginUsername" placeholder="Enter username">
+<input type="password" id="loginPassword" placeholder="Enter password">
+
+<br><br>
+
+<button onclick="insecureLogin()">Login (Insecure)</button>
+<button onclick="secureLogin()">Login (Secure)</button>
+
+<p id="secureLoginResult"></p>
+</section>
+<!-- ATTACKER VS DEFENDER SIMULATION -->
+<section class="example-section">
+<h2>Attacker vs Defender Simulation</h2>
+<p>See how secure systems block attacks.</p>
+
+<div class="simulation-box">
+
+<div class="sim-row">
+<div class="sim attacker">👨‍💻 Attacker</div>
+<div class="arrow">➡</div>
+<div id="vulnerableSystem" class="sim vulnerable">Vulnerable System</div>
+<div id="vulnResult" class="sim result">?</div>
+</div>
+
+<br>
+
+<div class="sim-row">
+<div class="sim attacker">👨‍💻 Attacker</div>
+<div class="arrow">➡</div>
+<div id="secureSystem" class="sim secure">Secure System</div>
+<div id="secureResult" class="sim result">?</div>
+</div>
+
+<br>
+
+<button onclick="runAttack()">Launch Attack</button>
+
+</div>
+</section>
+
+<script>
+
+/* ===========================
+   PASSWORD STRENGTH (LIVE)
+=========================== */
+
+const passwordInput = document.getElementById("passwordInput");
+const passwordResult = document.getElementById("passwordResult");
+const strengthFill = document.getElementById("strengthFill");
+
+passwordInput.addEventListener("input", () => {
+  const password = passwordInput.value;
+
+  let strength = 0;
+
+  if(password.length >= 6) strength++;
+  if(/[A-Z]/.test(password)) strength++;
+  if(/[0-9]/.test(password)) strength++;
+  if(/[^A-Za-z0-9]/.test(password)) strength++;
+
+  if(password.length === 0){
+    passwordResult.textContent = "";
+    strengthFill.style.width = "0%";
+    return;
+  }
+
+  if(strength <= 1){
+    passwordResult.textContent = "Weak password";
+    passwordResult.style.color = "red";
+    strengthFill.style.width = "25%";
+    strengthFill.style.background = "red";
+  }
+  else if(strength === 2){
+    passwordResult.textContent = "Medium password";
+    passwordResult.style.color = "orange";
+    strengthFill.style.width = "50%";
+    strengthFill.style.background = "orange";
+  }
+  else if(strength === 3){
+    passwordResult.textContent = "Good password";
+    passwordResult.style.color = "blue";
+    strengthFill.style.width = "75%";
+    strengthFill.style.background = "blue";
+  }
+  else{
+    passwordResult.textContent = "Strong password";
+    passwordResult.style.color = "green";
+    strengthFill.style.width = "100%";
+    strengthFill.style.background = "green";
+  }
+});
+
+
+/* ===========================
+   USERNAME VALIDATION (LIVE)
+=========================== */
+
+const usernameInput = document.getElementById("usernameInput");
+const usernameResult = document.getElementById("usernameResult");
+
+/* simulated taken usernames */
+const takenUsernames = ["admin","root","test","cybersafe"];
+
+usernameInput.addEventListener("input", () => {
+  const username = usernameInput.value;
+  const validPattern = /^[a-zA-Z0-9_]{3,15}$/;
+
+  if(username.length === 0){
+    usernameResult.textContent = "";
+    return;
+  }
+
+  if(!validPattern.test(username)){
+    usernameResult.textContent = "Invalid username (3–15 letters/numbers/underscore)";
+    usernameResult.style.color = "red";
+    return;
+  }
+
+  if(takenUsernames.includes(username.toLowerCase())){
+    usernameResult.textContent = "Username already taken";
+    usernameResult.style.color = "orange";
+  }
+  else{
+    usernameResult.textContent = "Username available";
+    usernameResult.style.color = "green";
+  }
+});
+
+
+/* ===========================
+   SAFE SQL INJECTION DEMO
+=========================== */
+
+function simulateLogin(){
+
+  const user = document.getElementById("loginUser").value;
+  const pass = document.getElementById("loginPass").value;
+  const result = document.getElementById("loginResult");
+
+  /* intentionally vulnerable logic for demo */
+  if(user.includes("' OR '1'='1")){
+    result.textContent = "⚠ Login bypassed! (SQL Injection simulation)";
+    result.style.color = "red";
+  }
+  else if(user === "admin" && pass === "1234"){
+    result.textContent = "Login successful";
+    result.style.color = "green";
+  }
+  else{
+    result.textContent = "Invalid login";
+    result.style.color = "gray";
+  }
+}
+function runAttack(){
+
+const vuln = document.getElementById("vulnResult");
+const secure = document.getElementById("secureResult");
+
+/* reset */
+vuln.textContent = "...";
+secure.textContent = "...";
+
+/* animation delay */
+setTimeout(() => {
+  vuln.textContent = "❌ Breached!";
+  vuln.style.background = "red";
+  vuln.style.color = "white";
+}, 1000);
+
+setTimeout(() => {
+  secure.textContent = "🛡 Blocked!";
+  secure.style.background = "green";
+  secure.style.color = "white";
+}, 2000);
+
+}
+
+
+</script>
+
+</body>
+</html>

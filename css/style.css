@@ -1,0 +1,255 @@
+/* ============================
+   RESET
+============================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ============================
+   COLOR VARIABLES
+============================ */
+
+/* LIGHT MODE (default) */
+:root {
+  --bg-color: #f5f7fa;
+  --text-color: #333;
+
+  --navbar-bg: #1b1f3b;
+  --nav-link-color: #fff;
+
+  /* softer professional hero */
+  --hero-bg: linear-gradient(135deg, #e3f2fd, #4fc3f7);
+
+  --btn-bg: #1b1f3b;
+  --btn-text: #fff;
+
+  --card-bg: #fff;
+
+  --code-bg: #e0f7fa;
+  --code-text: #000;
+}
+
+/* DARK MODE */
+body.dark-mode {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+
+  --navbar-bg: #1a1a1a;
+  --nav-link-color: #e0e0e0;
+
+  --hero-bg: linear-gradient(135deg, #1a1a1a, #4fc3f7);
+
+  --btn-bg: #4fc3f7;
+  --btn-text: #fff;
+
+  --card-bg: #1e1e1e;
+
+  --code-bg: #333;
+  --code-text: #fff;
+}
+
+/* ============================
+   BODY
+============================ */
+body {
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: 0.3s;
+}
+
+/* ============================
+   NAVBAR
+============================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--navbar-bg);
+  padding: 15px 50px;
+}
+
+.navbar .logo {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: var(--nav-link-color);
+  text-decoration: none;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: white;
+}
+
+/* ============================
+   HERO
+============================ */
+.hero {
+  text-align: center;
+  padding: 120px 20px 60px;
+  background: var(--hero-bg);
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-bottom: 30px;
+}
+
+.hero .btn {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  padding: 15px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.hero .btn:hover {
+  background: #4fc3f7;
+}
+
+/* ============================
+   CARDS
+============================ */
+.cards-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 30px;
+  padding: 50px;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* ============================
+   PAGE HEADER
+============================ */
+.page-header {
+  text-align: center;
+  padding: 60px 20px 40px;
+  background: var(--hero-bg);
+}
+
+/* ============================
+   CONTENT SECTIONS
+============================ */
+.vuln-section,
+.prevention-section,
+.example-section,
+.diagram-section {
+  background: var(--card-bg);
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 900px;
+}
+
+/* ============================
+   CODE BLOCKS
+============================ */
+code {
+  background: var(--code-bg);
+  color: var(--code-text);
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+/* ============================
+   IMAGES
+============================ */
+.diagram-img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* ============================
+   MOBILE
+============================ */
+@media (max-width:768px){
+  .navbar{
+    flex-direction:column;
+    padding:15px 20px;
+  }
+
+  .nav-links{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .hero h1{
+    font-size:32px;
+  }
+
+  .cards-section{
+    grid-template-columns:1fr;
+    padding:20px;
+  }
+}
+/* =========================
+ATTACK SIMULATION
+========================= */
+
+.simulation-box{
+text-align:center;
+margin-top:20px;
+}
+
+.sim-row{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+}
+
+.sim{
+padding:15px 25px;
+border-radius:10px;
+font-weight:bold;
+}
+
+.attacker{
+background:#ff5252;
+color:white;
+}
+
+.vulnerable{
+background:#ffd54f;
+}
+
+.secure{
+background:#4caf50;
+color:white;
+}
+
+.result{
+background:#ddd;
+min-width:120px;
+}
+
+.arrow{
+font-size:24px;
+}
